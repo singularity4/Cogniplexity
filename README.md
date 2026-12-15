@@ -1,2 +1,2 @@
 # Cogniplexity
-A citizen science website for human-artificial intelligence. © DT 2026 (beta)
+A citizen science website for human-machine intelligence. © DT 2026 (beta)
