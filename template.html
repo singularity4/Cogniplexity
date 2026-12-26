@@ -50,6 +50,7 @@ const STUDY = {
   choices:  ["Option A", "Option B"],
   unsure:   "Unsure",                                // extra button; set to "" to remove it
   shuffle:  true,                                    // show items in random order
+  taskSize: 0,                                       // items sampled per run; 0 shows every item
   items: [
     { text: "Example item 1. Replace it with your own text or image.", answer: "Option A" },
     { text: "Example item 2", answer: "Option B" },
@@ -570,9 +571,47 @@ function show(name) {
   for (const s of SCREENS) $("s-" + s).hidden = s !== name;
   window.scrollTo(0, 0);
 }
+function randomBelow(bound) {
+  const limit = Math.floor(0x100000000 / bound) * bound;   // reject the tail, so every value is equally likely
+  const buffer = new Uint32Array(1);
+  let value;
+  do { crypto.getRandomValues(buffer); value = buffer[0]; } while (value >= limit);
+  return value % bound;
+}
 function shuffle(list) {
-  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  for (let i = list.length - 1; i > 0; i--) { const j = randomBelow(i + 1); [list[i], list[j]] = [list[j], list[i]]; }
   return list;
+}
+// How many items come from each class, uniformly over all splits of taskSize.
+function sampleComposition(numberOfClasses, taskSize) {
+  if (numberOfClasses === 1) return [taskSize];
+  const positions = taskSize + numberOfClasses - 1;
+  const dividers = new Set();
+  while (dividers.size < numberOfClasses - 1) dividers.add(randomBelow(positions));
+  const boundaries = [-1, ...[...dividers].sort((a, b) => a - b), positions];
+  return boundaries.slice(1).map((edge, index) => edge - boundaries[index] - 1);
+}
+// Indices of one task: the split is sampled first, then the items of each class, then the order.
+// A split that asks for more items than a class holds is sampled again.
+function sampleTaskIndices(items, taskSize) {
+  const byClass = new Map();
+  items.forEach((item, index) => {
+    const name = item.answer == null ? "" : String(item.answer);
+    if (!byClass.has(name)) byClass.set(name, []);
+    byClass.get(name).push(index);
+  });
+  const classNames = [...byClass.keys()].sort();
+  if (taskSize >= items.length) return shuffle(items.map((item, index) => index));
+  let counts;
+  for (let attempt = 0; attempt < 1000; attempt++) {
+    counts = sampleComposition(classNames.length, taskSize);
+    if (counts.every((count, index) => count <= byClass.get(classNames[index]).length)) break;
+    counts = null;
+  }
+  if (!counts) return shuffle(items.map((item, index) => index)).slice(0, taskSize);
+  const chosen = [];
+  classNames.forEach((name, index) => chosen.push(...shuffle(byClass.get(name).slice()).slice(0, counts[index])));
+  return shuffle(chosen);
 }
 function fillTile(tile, item) {
   tile.replaceChildren();
@@ -589,7 +628,7 @@ function fillTile(tile, item) {
 // Fill the page from the settings
 document.title = STUDY.title;
 document.querySelectorAll("[data-text]").forEach((node) => { node.textContent = STUDY[node.dataset.text] || ""; });
-$("meta").textContent = `About ${STUDY.minutes} minutes · ${STUDY.items.length} items · anonymous`;
+$("meta").textContent = `About ${STUDY.minutes} minutes · ${STUDY.taskSize || STUDY.items.length} items · anonymous`;
 for (const ref of STUDY.references || []) {
   const li = el("li");
   if (ref.url) { const a = el("a", null, ref.text); a.href = ref.url; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
@@ -627,8 +666,9 @@ $("btn-again").addEventListener("click", () => { $("consent-box").checked = fals
 // Item images are downloaded and decoded before the first item, so the time to answer does not include
 // their download. A missing image does not block the study.
 const preloaded = [];
-function preloadImages() {
-  const sources = [...new Set(STUDY.items.map((item) => item.image).filter(Boolean))];
+function preloadImages(indices) {
+  const shown = indices ? indices.map((index) => STUDY.items[index]) : STUDY.items;
+  const sources = [...new Set(shown.map((item) => item.image).filter(Boolean))];
   return Promise.all(sources.map((src) => {
     const img = new Image();
     img.src = src;
@@ -640,7 +680,8 @@ function preloadImages() {
 
 // The task
 function startTask() {
-  const order = STUDY.items.map((item, index) => index);
+  const order = STUDY.taskSize ? sampleTaskIndices(STUDY.items, STUDY.taskSize)
+                               : STUDY.items.map((item, index) => index);
   const thisRun = run = {
     id: crypto.getRandomValues(new Uint32Array(2)).join("-"),
     started: new Date().toISOString(),
@@ -651,7 +692,7 @@ function startTask() {
   show("task");
   $("count").textContent = "";
   $("task-area").replaceChildren(el("p", "dim", "Loading…"));
-  preloadImages().then(() => { if (run === thisRun) showItem(); });
+  preloadImages(thisRun.order).then(() => { if (run === thisRun) showItem(); });
 }
 
 // Shows one item by calling showTask (section 5), then records the answer it hands back through done().
