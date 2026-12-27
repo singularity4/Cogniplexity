@@ -69,9 +69,19 @@
   .projects a:hover { text-shadow: 0 0 14px rgba(127, 178, 255, 0.85); }
   .projects a:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; border-radius: 4px; }
   .projects span { color: var(--muted); opacity: 0.6; }
+  .soon {
+    background: linear-gradient(100deg, rgba(142, 166, 200, 0.5) 38%, #eaf2ff 50%, rgba(142, 166, 200, 0.5) 62%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 7s linear infinite;
+  }
+  @keyframes shimmer { from { background-position: 160% 0; } to { background-position: -160% 0; } }
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
     h1, .projects { animation: none; opacity: 1; }
+    .soon { animation: none; background-position: 50% 0; }
   }
 </style>
 </head>
@@ -85,6 +95,7 @@
       <li><a href="lens.html">Strong Gravitational Lensing</a></li>
       <li><a href="https://singularity4.github.io/LensPlayground/" target="_blank" rel="noopener">LensPlayground</a></li>
       <li><a href="prism4d.html">Moral Machine (PRISM-4D)</a></li>
+      <li><a href="neuroplexity.html">Neuroplexity <span class="soon">&middot; coming soon</span></a></li>
     </ul>
   </nav>
 </main>
