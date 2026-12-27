@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neuroplexity &middot; Cogniplexity</title>
+<!-- ================================================================
+     A COMING SOON PAGE for a Cogniplexity project.
+     1. Copy this file, and the fonts folder next to it, for your project.
+     2. Fill in section 1 (your settings). Every text on the page comes from there.
+     Sections 2 and 4 are the same for every Cogniplexity page: don't change them.
+     ================================================================ -->
+<link rel="stylesheet" href="fonts/fonts.css">   <!-- fonts hosted with the page: nothing is loaded from Google -->
+
+<!-- ================================================================
+     1. YOUR SETTINGS: fill these in. Every text on the page comes from here.
+     ================================================================ -->
+<script>
+const PAGE = {
+  name:     "Neuroplexity",                                   // the project's name, in the title and the footer
+  label:    "Coming soon",                                    // small line above the name
+  question: "Can you trace brain neurons better than a neural network?",   // one line on what the project asks
+  hint:     "Draw the neuron",                                // appears under the question after a moment
+  link:     { before: "",                                     // a place to read more; leave url empty for none
+              text: "Harvard and Google map brain at nano scale",
+              url: "https://research.google/blog/ten-years-of-neuroscience-at-google-yields-maps-of-human-brain/" },
+  home:     "index.html"                                      // where the Cogniplexity mark leads
+};
+</script>
+
+<!-- ================================================================
+     2. THE COGNIPLEXITY LOOK: shared by every study. Don't change.
+     ================================================================ -->
+<style>
+:root {
+  --bg: #000; --surface: #131519; --surface-2: #1b1f26; --line: #263142;
+  --fg: #eaf2ff; --muted: #8ea6c8; --faint: #5f7391;
+  --accent: #7fb2ff; --accent-soft: rgba(127, 178, 255, 0.12);
+  --good: #5cbf85; --bad: #e2766b;
+  --sans: "Sora", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); }
+body { font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+main { position: relative; z-index: 1; max-width: 44rem; margin: 0 auto; padding: 12px 20px 40px; }
+.screen { display: flex; flex-direction: column; gap: 22px; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .screen { animation: none; } * { transition: none !important; } }
+
+.eyebrow, .mono { font-family: var(--mono); }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h2 { font-size: 24px; line-height: 1.25; font-weight: 600; margin: 0; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0; }
+.dim { color: var(--muted); }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.meta { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background-color: #7c6cf2; color: #fff; }
+
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { font: 500 16px var(--sans); padding: 14px 24px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-block; }
+.btn:hover { border-color: var(--faint); }
+.btn-primary { background: rgba(127, 178, 255, .08); border-color: rgba(127, 178, 255, .75); box-shadow: 0 0 18px rgba(127, 178, 255, .35), inset 0 0 10px rgba(127, 178, 255, .12); }
+.btn-primary:hover { border-color: #cfe0ff; box-shadow: 0 0 26px rgba(127, 178, 255, .6), inset 0 0 12px rgba(127, 178, 255, .18); }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--muted); padding-inline: 8px; }
+.btn-quiet:hover { color: var(--fg); border-color: transparent; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.cards { display: grid; gap: 12px; }
+.cards .card p { font-size: 14px; color: var(--muted); }
+.note { border-left: 2px solid var(--accent); padding: 4px 0 4px 16px; color: var(--muted); }
+
+.points { margin: 0; padding-left: 18px; color: var(--muted); }
+.points li { margin-bottom: 6px; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); }
+
+.counter { display: flex; justify-content: space-between; gap: 12px; }
+.progress { height: 3px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin-top: -12px; }
+.progress div { height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+.tile { position: relative; background: #000; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; aspect-ratio: 1 / 1; display: grid; place-items: center; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile .txt { padding: 20px; text-align: center; color: var(--fg); }
+.prompt { width: 100%; max-width: 440px; }
+.prompt .txt { font-size: 18px; }
+.task-area { display: flex; flex-direction: column; gap: 22px; }
+.answers { display: grid; gap: 10px; }
+.answer { font: 500 16px var(--sans); padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+.answer:hover { border-color: var(--accent); }
+.answer kbd { font: 500 12px var(--mono); color: var(--faint); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+.answer.chosen { border-color: var(--accent); background: var(--accent-soft); }
+.answer:disabled { cursor: default; }
+.answer:disabled:not(.chosen) { opacity: .5; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label, .field .flabel { font-size: 14px; color: var(--muted); }
+select, input[type="text"] { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%; max-width: 22rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 400 14px var(--sans); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+
+.score { border-color: var(--accent); }
+.score-value { font: 500 56px var(--mono); line-height: 1.1; margin: 8px 0 6px; color: var(--accent); }
+.score-value span { font-size: 28px; color: var(--muted); }
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.value { font: 500 28px var(--mono); margin: 0 0 4px; }
+.label { font-size: 14px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.result { margin: 0; }
+.result .tile .txt { font-size: 12px; padding: 10px; }
+.result .tile.match { outline: 2px solid var(--good); outline-offset: -2px; }
+.result .tile.miss { outline: 2px solid var(--bad); outline-offset: -2px; }
+.result figcaption { font: 400 12px var(--mono); margin-top: 6px; line-height: 1.45; color: var(--muted); }
+.result figcaption b { font-weight: 500; color: var(--fg); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .l-match::before { background: var(--good); }
+.legend .l-miss::before { background: var(--bad); }
+.legend .l-unsure::before { background: var(--line); }
+
+.reading { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.reading ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.reading li { font-size: 14px; color: var(--muted); }
+.credits { position: relative; z-index: 1; max-width: 44rem; margin: 0 auto; padding: 0 20px 24px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.cx-strip { position: relative; background: #000; overflow: hidden; }
+.cx-strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cx-strip-inner { position: relative; z-index: 1; max-width: 44rem; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; }
+.cx-strip--top { height: calc(112px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.cx-strip--top .cx-strip-inner { height: 84px; }
+.cx-strip--top canvas { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }
+.cx-strip--bottom { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.cx-strip--bottom .cx-strip-inner { display: block; }
+.cx-strip--bottom canvas { -webkit-mask-image: linear-gradient(to top, #000 90%, transparent); mask-image: linear-gradient(to top, #000 90%, transparent); }
+.cx-sparkles { position: fixed; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.cx-mark { font-family: var(--sans); font-weight: 200; font-size: 1.2rem; letter-spacing: .08em; color: #eaf2ff; text-decoration: none; text-shadow: 0 0 14px rgba(127, 178, 255, .5); }
+.cx-mark:hover { text-shadow: 0 0 16px rgba(127, 178, 255, .9); }
+
+/* The coming-soon page: the strips' sparkles, gathered into the shape of the drawing. */
+.screen { align-items: center; text-align: center; gap: 14px; }
+.head { align-items: center; }
+.hint { opacity: 0; transition: opacity 1.2s ease; }
+.hint.shown { opacity: .65; }
+.reference { font-size: 14px; }
+.drawing-stage { position: relative; display: grid; place-items: center; margin: 2px 0 20px; }
+/* The drawing and everything on it scale together. The stage carries the drawing's size, and the
+   margin round the canvas is a share of it, as are the link distance, the spacing of the places and the
+   size of the sparkles in the script below, which reads --drawing-full from here. */
+.drawing-stage {
+  --drawing-full: 380px;      /* the drawing at its largest */
+  --drawing-margin: 0.1474;   /* room for the glow, as a share of the drawing's size */
+  font-size: clamp(200px, 46vw, var(--drawing-full));
+  width: 1.247em; height: 1em;
+  touch-action: none;
+  -webkit-user-select: none; user-select: none;
+}
+#drawing-net { position: absolute; inset: calc(var(--drawing-margin) * -1em);
+  width: calc(100% + var(--drawing-margin) * 2em); height: calc(100% + var(--drawing-margin) * 2em);
+  pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas class="cx-sparkles" aria-hidden="true"></canvas>
+<div class="cx-strip cx-strip--top">
+  <canvas aria-hidden="true"></canvas>
+  <div class="cx-strip-inner"><a class="cx-mark" id="home-mark" href="#">Cogniplexity</a></div>
+</div>
+<script>
+// Network strips at the top and bottom of the page, matching the entry page network.
+(() => {
+  const SPRITE_SIZE = 64;
+  const LINK_DISTANCE = 75;
+  const SHAPE_SHARE = 0.15;
+  const PURPLE_SHARE = 0.1;
+  const PALETTE = {
+    silver: ['228,232,240', '170,182,200'],
+    blue:   ['205,225,255', '90,150,255'],
+    pink:   ['255,215,235', '255,110,190'],
+    purple: ['228,215,255', '160,110,255'],
+    green:  ['215,255,230', '80,255,160']
+  };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const randomItem = (list) => list[Math.floor(Math.random() * list.length)];
+
+  function newSpriteCanvas() {
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = SPRITE_SIZE;
+    return sprite;
+  }
+
+  function roundSprite(innerColor, outerColor) {
+    const sprite = newSpriteCanvas();
+    const g = sprite.getContext('2d');
+    const center = SPRITE_SIZE / 2;
+    const gradient = g.createRadialGradient(center, center, 0, center, center, center);
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.18, `rgba(${innerColor},0.75)`);
+    gradient.addColorStop(0.45, `rgba(${outerColor},0.18)`);
+    gradient.addColorStop(1, `rgba(${outerColor},0)`);
+    g.fillStyle = gradient;
+    g.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+    return sprite;
+  }
+
+  function shapeSprite(shape, innerColor, outerColor) {
+    const sprite = newSpriteCanvas();
+    const g = sprite.getContext('2d');
+    const center = SPRITE_SIZE / 2;
+    const tracePath = (halfSize) => {
+      g.beginPath();
+      if (shape === 'square') {
+        g.rect(center - halfSize, center - halfSize, halfSize * 2, halfSize * 2);
+      } else {
+        for (let corner = 0; corner < 3; corner++) {
+          const angle = -Math.PI / 2 + corner * (Math.PI * 2 / 3);
+          const x = center + Math.cos(angle) * halfSize * 1.2;
+          const y = center + Math.sin(angle) * halfSize * 1.2;
+          if (corner === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.closePath();
+      }
+    };
+    const layers = [
+      [22, 0.05, outerColor], [17, 0.07, outerColor], [12, 0.11, outerColor], [8, 0.2, outerColor],
+      [5.5, 0.45, innerColor], [3.5, 0.85, innerColor], [2.5, 1, '255,255,255']
+    ];
+    g.shadowColor = `rgba(${outerColor},0.6)`;
+    for (const [halfSize, opacity, color] of layers) {
+      g.shadowBlur = halfSize * 0.7;
+      g.fillStyle = `rgba(${color},${opacity})`;
+      tracePath(halfSize);
+      g.fill();
+    }
+    return sprite;
+  }
+
+  const roundSprites = {};
+  for (const name in PALETTE) roundSprites[name] = roundSprite(...PALETTE[name]);
+  const shapeSprites = {
+    triangle: shapeSprite('triangle', ...PALETTE.pink),
+    square: shapeSprite('square', ...PALETTE.blue)
+  };
+
+  function pickShape() {
+    const roll = Math.random();
+    if (roll < SHAPE_SHARE / 2) return 'triangle';
+    if (roll < SHAPE_SHARE) return 'square';
+    return 'round';
+  }
+
+  function animateStrip(strip) {
+    const canvas = strip.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0, nodes = [], visible = true;
+
+    function createNodes() {
+      const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+      width = strip.clientWidth;
+      height = strip.clientHeight;
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const count = Math.min(130, Math.max(18, Math.floor((width / 20) * (height / 84))));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        velocityX: (Math.random() - 0.5) * 0.05,
+        velocityY: (Math.random() - 0.5) * 0.03,
+        radius: 0.6 + Math.random() * 1.1,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.4 + Math.random() * 1.2,
+        shape: pickShape(),
+        color: Math.random() < PURPLE_SHARE ? 'purple' : 'silver',
+        rotation: Math.random() * Math.PI * 2
+      }));
+      const roundNodes = nodes.filter((node) => node.shape === 'round');
+      if (roundNodes.length) randomItem(roundNodes).color = 'green';
+    }
+
+    let lastFrame = performance.now();
+    function drawFrame(now) {
+      const deltaMs = Math.min(50, now - lastFrame);
+      lastFrame = now;
+      const seconds = now / 1000;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineWidth = 0.5;
+
+      // Drift sideways with wrap-around, bounce off the top and bottom
+      if (!reducedMotion) {
+        for (const node of nodes) {
+          node.x += node.velocityX * deltaMs;
+          node.y += node.velocityY * deltaMs;
+          if (node.x < -10) node.x = width + 10; else if (node.x > width + 10) node.x = -10;
+          if (node.y < 0 || node.y > height) node.velocityY *= -1;
+        }
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance < LINK_DISTANCE) {
+            ctx.strokeStyle = `rgba(127,178,255,${((1 - distance / LINK_DISTANCE) * 0.3).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (const node of nodes) {
+        const twinkle = reducedMotion ? 0.6 : 0.3 + 0.7 * Math.pow((Math.sin(seconds * node.twinkleSpeed + node.twinklePhase) + 1) / 2, 2.2);
+        const glowRadius = node.radius * (4 + 3 * twinkle);
+        ctx.globalAlpha = twinkle;
+        if (node.shape === 'round') {
+          ctx.drawImage(roundSprites[node.color], node.x - glowRadius, node.y - glowRadius, glowRadius * 2, glowRadius * 2);
+        } else {
+          const shapeRadius = glowRadius * 1.8;   // shapes are drawn larger so they stay recognisable
+          ctx.save();
+          ctx.translate(node.x, node.y);
+          ctx.rotate(node.rotation);
+          ctx.drawImage(shapeSprites[node.shape], -shapeRadius, -shapeRadius, shapeRadius * 2, shapeRadius * 2);
+          ctx.restore();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!reducedMotion && visible) requestAnimationFrame(drawFrame);
+    }
+
+    // Pause the animation while the strip is off screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        const wasVisible = visible;
+        visible = entry.isIntersecting;
+        if (visible && !wasVisible && !reducedMotion) { lastFrame = performance.now(); requestAnimationFrame(drawFrame); }
+      }).observe(strip);
+    }
+    addEventListener('resize', () => { createNodes(); if (reducedMotion || !visible) drawFrame(performance.now()); });
+    createNodes();
+    requestAnimationFrame(drawFrame);
+  }
+
+  // Sparse sparkles in the empty side margins on wide screens, between the top and bottom strips
+  const SPARKLE_AREA = 30000;   // one sparkle per this many square pixels of empty margin
+  const SPARKLE_GAP = 40;       // space kept clear next to the content column
+
+  function sparkleMargins(canvas) {
+    const ctx = canvas.getContext('2d');
+    const column = document.querySelector('main');
+    let width = 0, height = 0, sparkles = [], running = false;
+
+    function placeSparkles() {
+      const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const bounds = column.getBoundingClientRect();
+      const sides = [[0, bounds.left - SPARKLE_GAP], [bounds.right + SPARKLE_GAP, width]];
+      sparkles = [];
+      for (const [from, to] of sides) {
+        const margin = to - from;
+        if (margin < 80) continue;   // no room on narrow screens
+        const count = Math.round(margin * height / SPARKLE_AREA);
+        for (let i = 0; i < count; i++) sparkles.push({
+          x: from + Math.random() * margin,
+          y: Math.random() * height,
+          radius: 0.6 + Math.random() * 0.9,
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.3 + Math.random() * 0.8,
+          color: Math.random() < PURPLE_SHARE ? 'purple' : 'silver'
+        });
+      }
+    }
+
+    function drawSparkles(now) {
+      const seconds = now / 1000;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const sparkle of sparkles) {
+        const twinkle = reducedMotion ? 0.5 : 0.15 + 0.6 * Math.pow((Math.sin(seconds * sparkle.twinkleSpeed + sparkle.twinklePhase) + 1) / 2, 2.2);
+        const glowRadius = sparkle.radius * (4 + 3 * twinkle);
+        ctx.globalAlpha = twinkle;
+        ctx.drawImage(roundSprites[sparkle.color], sparkle.x - glowRadius, sparkle.y - glowRadius, glowRadius * 2, glowRadius * 2);
+      }
+      ctx.globalAlpha = 1;
+      running = !reducedMotion && sparkles.length > 0;
+      if (running) requestAnimationFrame(drawSparkles);
+    }
+
+    function refresh() {
+      placeSparkles();
+      if (!running) drawSparkles(performance.now());
+    }
+    addEventListener('resize', refresh);
+    refresh();
+  }
+
+  const start = () => {
+    document.querySelectorAll('.cx-strip').forEach(animateStrip);
+    const sparkleCanvas = document.querySelector('.cx-sparkles');
+    if (sparkleCanvas) sparkleMargins(sparkleCanvas);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+<!-- ================================================================
+     3. THE PAGE: filled in from your settings.
+     ================================================================ -->
+<main id="app">
+  <section class="screen">
+    <div class="head">
+      <p class="eyebrow" data-text="label"></p>
+      <h1 data-text="name"></h1>
+      <p class="dim" data-text="question"></p>
+    </div>
+    <p class="eyebrow hint" id="hint" data-text="hint"></p>
+    <div class="drawing-stage">
+      <canvas id="drawing-net" role="img" aria-label="A neuron drawn in stars. Run a finger or the pointer over it to gather them."></canvas>
+    </div>
+    <p class="dim reference" id="reference"></p>
+  </section>
+</main>
+
+<div class="cx-strip cx-strip--bottom">
+  <canvas aria-hidden="true"></canvas>
+  <div class="cx-strip-inner">
+    <footer class="mono"><span data-text="name"></span><span data-text="label"></span></footer>
+  </div>
+</div>
+
+<script>
+// Every text on this page comes from the settings at the top of the file.
+(() => {
+  for (const element of document.querySelectorAll("[data-text]")) element.textContent = PAGE[element.dataset.text];
+  document.title = `${PAGE.name} \u00b7 Cogniplexity`;
+  document.getElementById("home-mark").href = PAGE.home;
+
+  const reference = document.getElementById("reference");
+  if (PAGE.link && PAGE.link.url) {
+    const anchor = document.createElement("a");
+    anchor.href = PAGE.link.url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+    anchor.textContent = PAGE.link.text;
+    reference.append(PAGE.link.before, anchor);
+  } else {
+    reference.hidden = true;
+  }
+})();
+</script>
+
+<!-- ================================================================
+     4. THE DRAWING: the same for every Cogniplexity coming soon page. Don't change.
+     ================================================================ -->
+<script>
+// The sparkles of the top and bottom strips, gathered into the drawing. Everything above animateDrawing
+// is a copy of the strips' code in section 2, and the two must stay the same. The
+// nodes start loose and drifting; each has a place of its own inside the drawing, and running a finger or
+// the pointer over it calls in the nodes whose places it passes, until the shape is whole.
+(() => {
+  const SPRITE_SIZE = 64;
+  const LINK_DISTANCE = 40;   // short, so that links stay inside a branch of the neuron
+  const SHAPE_SHARE = 0.15;
+  const PURPLE_SHARE = 0.1;
+  const PALETTE = {
+    silver: ['228,232,240', '170,182,200'],
+    blue:   ['205,225,255', '90,150,255'],
+    pink:   ['255,215,235', '255,110,190'],
+    purple: ['228,215,255', '160,110,255'],
+    green:  ['215,255,230', '80,255,160']
+  };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const randomItem = (list) => list[Math.floor(Math.random() * list.length)];
+
+  function newSpriteCanvas() {
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = SPRITE_SIZE;
+    return sprite;
+  }
+
+  function roundSprite(innerColor, outerColor) {
+    const sprite = newSpriteCanvas();
+    const g = sprite.getContext('2d');
+    const center = SPRITE_SIZE / 2;
+    const gradient = g.createRadialGradient(center, center, 0, center, center, center);
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.18, `rgba(${innerColor},0.75)`);
+    gradient.addColorStop(0.45, `rgba(${outerColor},0.18)`);
+    gradient.addColorStop(1, `rgba(${outerColor},0)`);
+    g.fillStyle = gradient;
+    g.fillRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+    return sprite;
+  }
+
+  function shapeSprite(shape, innerColor, outerColor) {
+    const sprite = newSpriteCanvas();
+    const g = sprite.getContext('2d');
+    const center = SPRITE_SIZE / 2;
+    const tracePath = (halfSize) => {
+      g.beginPath();
+      if (shape === 'square') {
+        g.rect(center - halfSize, center - halfSize, halfSize * 2, halfSize * 2);
+      } else {
+        for (let corner = 0; corner < 3; corner++) {
+          const angle = -Math.PI / 2 + corner * (Math.PI * 2 / 3);
+          const x = center + Math.cos(angle) * halfSize * 1.2;
+          const y = center + Math.sin(angle) * halfSize * 1.2;
+          if (corner === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.closePath();
+      }
+    };
+    const layers = [
+      [22, 0.05, outerColor], [17, 0.07, outerColor], [12, 0.11, outerColor], [8, 0.2, outerColor],
+      [5.5, 0.45, innerColor], [3.5, 0.85, innerColor], [2.5, 1, '255,255,255']
+    ];
+    g.shadowColor = `rgba(${outerColor},0.6)`;
+    for (const [halfSize, opacity, color] of layers) {
+      g.shadowBlur = halfSize * 0.7;
+      g.fillStyle = `rgba(${color},${opacity})`;
+      tracePath(halfSize);
+      g.fill();
+    }
+    return sprite;
+  }
+
+  const roundSprites = {};
+  for (const name in PALETTE) roundSprites[name] = roundSprite(...PALETTE[name]);
+  const shapeSprites = {
+    triangle: shapeSprite('triangle', ...PALETTE.pink),
+    square: shapeSprite('square', ...PALETTE.blue)
+  };
+
+  function pickShape() {
+    const roll = Math.random();
+    if (roll < SHAPE_SHARE / 2) return 'triangle';
+    if (roll < SHAPE_SHARE) return 'square';
+    return 'round';
+  }
+
+  const HINT_DELAY_MS = 2500;   // how long before the hint under the question appears
+  const SETTLE_SPEED = 0.07;    // how fast a called star slides to its place, as a share of the way per frame
+
+  function animateDrawing(stage, canvas) {
+    const ctx = canvas.getContext('2d');
+    const hint = document.getElementById('hint');
+    let width = 0, height = 0, nodes = [], inside = () => false, scale = 1;
+    const pointer = { x: -9999, y: -9999 };
+
+    // The shape of the neuron: a cell body, its dendrites and a long axon, drawn to an off-screen
+    // canvas. The sparkles take their places inside this ink. The neuron is drawn in a fixed space
+    // of 1000 by 700 and then scaled to the canvas, so that it fits at every screen size. Its
+    // branches are wide enough for at least two nodes across, so that no branch breaks apart.
+    const DRAWING_WIDTH = 1000, DRAWING_HEIGHT = 700;
+
+    function readShape() {
+      const sheet = document.createElement('canvas');
+      sheet.width = Math.max(1, Math.round(width));
+      sheet.height = Math.max(1, Math.round(height));
+      const g = sheet.getContext('2d', { willReadFrequently: true });
+      const fit = Math.min(sheet.width / DRAWING_WIDTH, sheet.height / DRAWING_HEIGHT);
+      g.setTransform(fit, 0, 0, fit,
+                     (sheet.width - DRAWING_WIDTH * fit) / 2,
+                     (sheet.height - DRAWING_HEIGHT * fit) / 2);
+      drawNeuron(g);
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      const data = g.getImageData(0, 0, sheet.width, sheet.height).data;
+      inside = (x, y) => x >= 0 && y >= 0 && x < sheet.width && y < sheet.height
+        && data[((y | 0) * sheet.width + (x | 0)) * 4 + 3] > 120;
+    }
+
+    // A generator with a fixed seed, so that the neuron is drawn the same way every time.
+    function fixedGenerator(seed) {
+      let state = seed;
+      return function () {
+        state = (state * 1664525 + 1013904223) % 4294967296;
+        return state / 4294967296;
+      };
+    }
+
+    function drawNeuron(g) {
+      const bodyX = 355, bodyY = 350, bodyRadius = 60;
+      const random = fixedGenerator(20261227);
+      g.fillStyle = '#fff';
+      g.strokeStyle = '#fff';
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+
+      // One branch: a line that wanders a little and splits into two thinner ones at its end.
+      function branch(x, y, angle, length, thickness, splits) {
+        const steps = 6;
+        let pointX = x, pointY = y, direction = angle;
+        g.lineWidth = thickness;
+        g.beginPath();
+        g.moveTo(pointX, pointY);
+        for (let step = 1; step <= steps; step++) {
+          direction += (random() - 0.5) * 0.3;
+          pointX += Math.cos(direction) * length / steps;
+          pointY += Math.sin(direction) * length / steps;
+          g.lineTo(pointX, pointY);
+        }
+        g.stroke();
+        if (splits > 0) {
+          branch(pointX, pointY, direction - 0.65, length * 0.6, thickness * 0.82, splits - 1);
+          branch(pointX, pointY, direction + 0.65, length * 0.6, thickness * 0.82, splits - 1);
+        }
+      }
+
+      // The cell body.
+      g.beginPath();
+      g.ellipse(bodyX, bodyY, bodyRadius * 1.15, bodyRadius, -0.2, 0, Math.PI * 2);
+      g.fill();
+
+      // The dendrites, spread over the side of the cell body away from the axon.
+      const dendriteAngles = [1.15, 1.95, 2.6, 3.14, 3.7, 4.35, 5.15];
+      dendriteAngles.forEach(function (angle) {
+        branch(bodyX + Math.cos(angle) * bodyRadius * 0.8,
+               bodyY + Math.sin(angle) * bodyRadius * 0.8,
+               angle, 140, 34, 2);
+      });
+
+      // The axon, long and nearly straight, ending in its terminals.
+      let axonX = bodyX + bodyRadius * 0.9, axonY = bodyY + 12;
+      let direction = -0.08;
+      const steps = 12;
+      g.lineWidth = 32;
+      g.beginPath();
+      g.moveTo(axonX, axonY);
+      for (let step = 1; step <= steps; step++) {
+        direction += (random() - 0.5) * 0.13;
+        axonX += Math.cos(direction) * 37;
+        axonY += Math.sin(direction) * 37;
+        g.lineTo(axonX, axonY);
+      }
+      g.stroke();
+      [-0.8, -0.15, 0.55].forEach(function (turn) {
+        branch(axonX, axonY, direction + turn, 62, 27, 1);
+      });
+    }
+
+    function createNodes() {
+      const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      readShape();
+      // How much the drawing has shrunk: its size now against its full size in the style sheet.
+      const stageStyle = getComputedStyle(stage);
+      const stageSize = parseFloat(stageStyle.fontSize);
+      const stageFull = parseFloat(stageStyle.getPropertyValue("--drawing-full"));
+      scale = stageSize > 0 && stageFull > 0 ? Math.min(1, stageSize / stageFull) : 1;
+
+      // One place per node, on an even grid inside the neuron, so the finished shape reads clearly.
+      const spacing = Math.max(4, 12 * scale);
+      const places = [];
+      for (let y = 0; y < height; y += spacing) {
+        for (let x = 0; x < width; x += spacing) {
+          const placeX = x + (Math.random() - 0.5) * spacing * 0.7;
+          const placeY = y + (Math.random() - 0.5) * spacing * 0.7;
+          if (inside(placeX, placeY)) places.push({ x: placeX, y: placeY });
+        }
+      }
+      nodes = places.map((place) => ({
+        place,
+        x: Math.random() * width,
+        y: Math.random() * height,
+        velocityX: (Math.random() - 0.5) * 0.05,
+        velocityY: (Math.random() - 0.5) * 0.03,
+        radius: (0.6 + Math.random() * 1.1) * scale,
+        twinklePhase: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.4 + Math.random() * 1.2,
+        shape: pickShape(),
+        color: Math.random() < PURPLE_SHARE ? 'purple' : 'silver',
+        rotation: Math.random() * Math.PI * 2,
+        called: false
+      }));
+      const roundNodes = nodes.filter((node) => node.shape === 'round');
+      if (roundNodes.length) randomItem(roundNodes).color = 'green';
+      if (reducedMotion) for (const node of nodes) { node.called = true; node.x = node.place.x; node.y = node.place.y; }
+    }
+
+    let lastFrame = performance.now();
+    function drawFrame(now) {
+      const deltaMs = Math.min(50, now - lastFrame);
+      lastFrame = now;
+      const seconds = now / 1000;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineWidth = 0.5;
+
+      // A loose node drifts and wraps around, as a strip's sparkle does; a called node moves to its
+      // place in the drawing and settles there.
+      if (!reducedMotion) {
+        for (const node of nodes) {
+          if (node.called) {
+            node.x += (node.place.x - node.x) * SETTLE_SPEED;
+            node.y += (node.place.y - node.y) * SETTLE_SPEED;
+            continue;
+          }
+          node.x += node.velocityX * deltaMs;
+          node.y += node.velocityY * deltaMs;
+          if (node.x < -10) node.x = width + 10; else if (node.x > width + 10) node.x = -10;
+          if (node.y < 0 || node.y > height) node.velocityY *= -1;
+        }
+      }
+
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          const reach = LINK_DISTANCE * scale;
+          if (distance < reach) {
+            ctx.strokeStyle = `rgba(127,178,255,${((1 - distance / reach) * 0.3).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      const pointerReach = LINK_DISTANCE * scale * 1.2;
+      for (const node of nodes) {
+        const twinkle = reducedMotion ? 0.6 : 0.3 + 0.7 * Math.pow((Math.sin(seconds * node.twinkleSpeed + node.twinklePhase) + 1) / 2, 2.2);
+        const nearPointer = Math.max(0, 1 - Math.hypot(node.x - pointer.x, node.y - pointer.y) / pointerReach);
+        const glowRadius = node.radius * (4 + 3 * twinkle + 3 * nearPointer);
+        ctx.globalAlpha = Math.min(1, twinkle + nearPointer * 0.5);
+        if (node.shape === 'round') {
+          ctx.drawImage(roundSprites[node.color], node.x - glowRadius, node.y - glowRadius, glowRadius * 2, glowRadius * 2);
+        } else {
+          const shapeRadius = glowRadius * 1.8;   // shapes are drawn larger so they stay recognisable
+          ctx.save();
+          ctx.translate(node.x, node.y);
+          ctx.rotate(node.rotation);
+          ctx.drawImage(shapeSprites[node.shape], -shapeRadius, -shapeRadius, shapeRadius * 2, shapeRadius * 2);
+          ctx.restore();
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (!reducedMotion) requestAnimationFrame(drawFrame);
+    }
+
+    // The pointer calls in the nodes whose places it passes over.
+    function steer(event) {
+      const box = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - box.left;
+      pointer.y = event.clientY - box.top;
+      for (const node of nodes) {
+        if (!node.called && Math.hypot(node.place.x - pointer.x, node.place.y - pointer.y) < 38 * scale) node.called = true;
+      }
+      if (hint && nodes.length && nodes.every((node) => node.called)) hint.classList.remove('shown');
+    }
+
+    addEventListener('resize', () => { createNodes(); if (reducedMotion) drawFrame(performance.now()); });
+    addEventListener('pointermove', steer);
+    addEventListener('pointerdown', steer);
+    addEventListener('pointerleave', () => { pointer.x = pointer.y = -9999; });
+    createNodes();
+    requestAnimationFrame(drawFrame);
+    if (hint && !reducedMotion) setTimeout(() => hint.classList.add('shown'), HINT_DELAY_MS);
+  }
+
+  const start = () => animateDrawing(document.querySelector('.drawing-stage'), document.getElementById('drawing-net'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+</body>
+</html>
